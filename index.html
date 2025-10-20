@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chúc mừng 20/10 — Gửi bé Như</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="stage">
+    <div class="phone">
+      <div class="video-frame">
+
+        <!-- nền nâu + ánh sáng -->
+        <div class="bg-brown"></div>
+
+        <!-- intro: chỉ hiện khi vào -->
+        <div class="intro" id="intro">
+          <h1 class="title">Chúc mừng <span class="highlight">20/10</span></h1>
+          <p class="subtitle">Gửi bé Như — món quà nhỏ từ Huy</p>
+          <div class="cta-row">
+            <button id="openBtn" class="btn primary">📬 Mở thư</button>
+          </div>
+        </div>
+
+        <!-- overlay popup thư (ẩn lúc đầu) -->
+        <div class="overlay hidden" id="overlay">
+          <div class="backdrop"></div>
+
+          <div class="popup" role="dialog" aria-modal="true" aria-hidden="true" id="popup">
+            <div class="envelope" id="envelope">
+              <div class="lid" id="lid"></div>
+              <div class="body"></div>
+              <div class="letter" id="letter">
+                <h2>Gửi bé Như yêu dấu,</h2>
+                <p class="letter-text">
+Chúc bé Như cứng đầu một ngày 20/10 thiệt vui vẻ — sorry bé anh gửi hơi trễ nhưng mà anh đã ráng làm món quà nhỏ nhanh nhất có thể để gửi bé hihi
+
+Chúc bé luôn xinh đẹp, học giỏi và luôn yêu Huy nhiều nè, MÃI IU Bà Xã của Huyyy 💕
+                </p>
+                <div class="sign">— Huy đẹp trai vãi lồn</div>
+                <div class="popup-actions">
+                  <button id="closeBtn" class="btn secondary">Đóng</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- particles vùng hoa/tim -->
+        <div id="particles" class="particles" aria-hidden="true"></div>
+
+        <!-- GIF Brown (ẩn lúc đầu) -->
+        <img id="brownGif" class="brown-gif hidden"
+             src="https://media.tenor.com/Cskv3mpyTa4AAAAM/line-friends-brown.gif"
+             alt="Brown GIF">
+
+        <!-- watermark -->
+        <div class="watermark">@Huy</div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

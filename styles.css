@@ -1,0 +1,104 @@
+:root{
+  --brown-dark: #4b3421;
+  --brown-mid:  #7a5136;
+  --cream:      #f6ede6;
+  --accent:     #ff7aa2;
+  --glass:      rgba(255,255,255,0.06);
+}
+
+/* reset nhẹ */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:Inter, "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial;background:#2e241c}
+
+/* stage trung tâm */
+.stage{height:100vh;display:flex;align-items:center;justify-content:center;padding:18px}
+.phone{width:380px;aspect-ratio:9/16;border-radius:28px;overflow:hidden;position:relative;box-shadow:0 30px 90px rgba(0,0,0,0.6)}
+
+/* nền nâu ấm có glow */
+.bg-brown{position:absolute;inset:0;background:linear-gradient(135deg,var(--brown-dark),var(--brown-mid));z-index:0}
+.bg-brown::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 20% 30%, rgba(255,180,120,0.06), transparent 15%),
+  radial-gradient(circle at 80% 70%, rgba(255,150,80,0.04), transparent 15%);}
+
+/* intro */
+.intro{position:relative;z-index:5;color:var(--cream);text-align:center;padding:44px}
+.title{font-size:40px;font-weight:800;line-height:1}
+.title .highlight{background:linear-gradient(90deg,#ffd9c0,#ffe7e1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.subtitle{margin-top:8px;color:rgba(246,237,230,0.95);font-weight:600}
+.cta-row{margin-top:22px}
+.btn{padding:10px 16px;border-radius:999px;border:none;cursor:pointer;font-weight:800;box-shadow:0 8px 26px rgba(0,0,0,0.35)}
+.btn.primary{background:linear-gradient(90deg,#ff8aa0,#ffc09f);color:#fff}
+.btn.secondary{background:linear-gradient(90deg,#e6e6e6,#fff);color:#4b3421}
+
+/* overlay popup */
+.overlay{position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center}
+.hidden{display:none}
+
+/* backdrop mờ */
+.backdrop{position:absolute;inset:0;background:rgba(12,8,6,0.55);backdrop-filter:blur(6px);}
+
+/* popup phong bì giữa */
+.popup{position:relative;width:320px;max-width:92%;height:auto;display:flex;align-items:center;justify-content:center;padding:22px;z-index:21;pointer-events:none}
+.envelope{position:relative;width:100%;height:260px;perspective:1200px;pointer-events:auto}
+.envelope .body{
+  position:absolute;inset:0;background:linear-gradient(180deg,#fffaf3,#fff6ee);border-radius:14px;border:2px solid #d9c3af;box-shadow:0 18px 50px rgba(0,0,0,0.35);z-index:1;transform:translateZ(0);
+}
+.envelope .lid{
+  position:absolute;left:0;right:0;height:52%;top:-2%;background:linear-gradient(180deg,#e7cdb5,#d6b89f);border-top-left-radius:14px;border-top-right-radius:14px;z-index:3;transform-origin:top center;transform:rotateX(0deg) translateZ(0);box-shadow:0 12px 30px rgba(0,0,0,0.25)
+}
+.envelope .letter{
+  position:absolute;left:10px;right:10px;top:38px;bottom:14px;background:transparent;padding:12px 14px;border-radius:8px;z-index:2;overflow:auto;transform:translateY(40%);opacity:0
+}
+
+/* khi bật lớp open -> mở phong bì */
+.envelope.open .lid{animation:lidOpen 700ms cubic-bezier(.2,.9,.2,1) forwards}
+.envelope.open .letter{animation:letterUp 700ms cubic-bezier(.2,.9,.2,1) 230ms forwards}
+
+/* keyframes */
+@keyframes lidOpen{
+  0%{transform:rotateX(0deg)}
+  60%{transform:rotateX(-200deg)}
+  100%{transform:rotateX(-190deg)}
+}
+@keyframes letterUp{
+  0%{transform:translateY(40%);opacity:0}
+  100%{transform:translateY(0);opacity:1}
+}
+
+/* letter nội dung */
+.letter h2{margin:0 0 8px 0;color:var(--brown-dark);font-size:18px}
+.letter .letter-text{color:#5b3e2a;line-height:1.5;white-space:pre-wrap}
+.sign{margin-top:12px;font-weight:700;color:#6b422a}
+.popup-actions{margin-top:12px;text-align:right}
+
+/* particles vùng hoa/tim */
+.particles{position:absolute;inset:0;z-index:22;pointer-events:none;overflow:hidden}
+.petal, .heart{
+  position:absolute;will-change:transform,opacity;pointer-events:none;
+}
+.petal{
+  width:18px;height:18px;border-radius:45% 55% 50% 50% / 60% 40% 60% 40%;
+  background:radial-gradient(circle at 35% 30%, #ffd5e0 0,#ffb6d0 40%, #ff9ac2 70%);
+  mix-blend-mode:screen;filter:drop-shadow(0 4px 10px rgba(0,0,0,0.12));
+}
+.heart{
+  width:20px;height:18px;
+}
+.heart::before, .heart::after{
+  content:"";position:absolute;width:10px;height:16px;border-radius:10px 10px 0 0;background:linear-gradient(180deg,#ff6a88,#ff3b6b)
+}
+.heart::before{left:10px;transform-origin:0 100%}
+.heart::after{left:0;transform-origin:100% 100%}
+
+/* GIF Brown */
+.brown-gif{position:absolute;right:10px;bottom:10px;width:96px;z-index:23;filter:drop-shadow(0 12px 20px rgba(0,0,0,0.45))}
+
+/* watermark */
+.watermark{position:absolute;left:12px;bottom:12px;color:var(--cream);font-weight:700;z-index:24}
+
+/* responsive */
+@media(max-width:420px){
+  .title{font-size:34px}
+  .brown-gif{width:74px}
+  .envelope{height:220px}
+}
